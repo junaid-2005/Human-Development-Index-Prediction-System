@@ -1,0 +1,21 @@
+# Ignore virtual environments anywhere
+**/.venv/
+
+# Ignore Python cache
+**/__pycache__/
+
+# Ignore VS Code
+**/.vscode/
+
+# Ignore Jupyter
+**/.ipynb_checkpoints/
+
+# Ignore environment files
+**/.env
+
+# Ignore logs
+*.log
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
