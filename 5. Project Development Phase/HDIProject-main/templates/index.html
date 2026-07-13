@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Human Development Index Prediction</title>
+
+    <meta
+      name="description"
+      content="Machine Learning based Human Development Index Prediction using Linear Regression"
+    />
+
+    <meta
+      name="keywords"
+      content="Machine Learning, HDI, Flask, Python, Human Development Index, AI"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- AOS Animation -->
+
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+    <!-- Lucide Icons -->
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="container nav-container">
+          <div class="logo">
+            <i data-lucide="globe-2"></i>
+
+            <span>HDI Predictor</span>
+          </div>
+
+          <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+
+            <li><a href="#statistics">Statistics</a></li>
+
+            <li><a href="#predict">Predict</a></li>
+
+            <li><a href="#features">Features</a></li>
+
+            <li><a href="#about">About</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="overlay"></div>
+
+      <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+        <h1>Human Development Index Prediction</h1>
+
+        <p>
+          Predict the Human Development Index using Machine Learning based on
+          Life Expectancy, Expected Years of Schooling, Mean Years of Schooling,
+          and Gross National Income.
+        </p>
+
+        <a href="#predict" class="hero-btn"> Predict Now </a>
+      </div>
+    </section>
+
+    <section class="stats-section" id="statistics">
+      <div class="container">
+        <h2 data-aos="fade-up">Project Statistics</h2>
+
+        <div class="stats-grid">
+          <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+            <h3>4</h3>
+
+            <p>Input Features</p>
+          </div>
+
+          <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+            <h3>Linear Regression</h3>
+
+            <p>Prediction Model</p>
+          </div>
+
+          <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
+            <h3>UNDP</h3>
+
+            <p>Dataset Source</p>
+          </div>
+
+          <div class="stat-card" data-aos="fade-up" data-aos-delay="400">
+            <h3>Real-Time</h3>
+
+            <p>Prediction</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="prediction-section" id="predict">
+      <div class="container">
+        <div class="prediction-card" data-aos="zoom-in" data-aos-duration="900">
+          <h2>Predict Human Development Index</h2>
+
+          <p class="prediction-subtitle">
+            Enter the required development indicators below to generate an
+            estimated Human Development Index (HDI) using a trained Machine
+            Learning model.
+          </p>
+
+          <form action="/predict" method="POST">
+            <div class="input-group">
+              <label> Life Expectancy at Birth (Years) </label>
+
+              <input
+                type="number"
+                step="0.01"
+                name="life_expectancy"
+                placeholder="Example : 72.5"
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label> Expected Years of Schooling </label>
+
+              <input
+                type="number"
+                step="0.01"
+                name="expected_schooling"
+                placeholder="Example : 14.8"
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label> Mean Years of Schooling </label>
+
+              <input
+                type="number"
+                step="0.01"
+                name="mean_schooling"
+                placeholder="Example : 10.4"
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label> Gross National Income Per Capita </label>
+
+              <input
+                type="number"
+                step="0.01"
+                name="gni"
+                placeholder="Example : 18500"
+                required
+              />
+            </div>
+
+            <button type="submit">Predict HDI</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="features-section" id="features">
+      <div class="container">
+        <h2 data-aos="fade-up">Project Features</h2>
+
+        <div class="features-grid">
+          <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+            <i data-lucide="brain-circuit"></i>
+
+            <h3>Machine Learning</h3>
+
+            <p>
+              Uses a trained Linear Regression model to estimate Human
+              Development Index accurately.
+            </p>
+          </div>
+
+          <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+            <i data-lucide="zap"></i>
+
+            <h3>Instant Prediction</h3>
+
+            <p>
+              Generates HDI predictions immediately after user input without any
+              delay.
+            </p>
+          </div>
+
+          <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+            <i data-lucide="layout-dashboard"></i>
+
+            <h3>Simple Interface</h3>
+
+            <p>
+              A clean and user-friendly interface designed for quick data entry
+              and prediction.
+            </p>
+          </div>
+
+          <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+            <i data-lucide="database"></i>
+
+            <h3>Reliable Dataset</h3>
+
+            <p>
+              Built using Human Development Index indicators obtained from the
+              UNDP dataset.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow-section" id="workflow">
+      <div class="container">
+        <h2 data-aos="fade-up">How It Works</h2>
+
+        <div class="workflow-grid">
+          <div class="workflow-card" data-aos="fade-up" data-aos-delay="100">
+            <i data-lucide="file-input"></i>
+
+            <h3>Enter Inputs</h3>
+
+            <p>
+              Enter Life Expectancy, Expected Years of Schooling, Mean Years of
+              Schooling and Gross National Income.
+            </p>
+          </div>
+
+          <div class="workflow-card" data-aos="fade-up" data-aos-delay="200">
+            <i data-lucide="cpu"></i>
+
+            <h3>Model Prediction</h3>
+
+            <p>
+              The trained Linear Regression model processes the input values and
+              predicts the Human Development Index.
+            </p>
+          </div>
+
+          <div class="workflow-card" data-aos="fade-up" data-aos-delay="300">
+            <i data-lucide="badge-check"></i>
+
+            <h3>View Result</h3>
+
+            <p>
+              Instantly view the predicted HDI score generated by the Machine
+              Learning model.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="container">
+        <h2 data-aos="fade-up">About Human Development Index</h2>
+
+        <p data-aos="fade-up" data-aos-delay="150">
+          The Human Development Index (HDI) is a composite indicator developed
+          by the United Nations Development Programme (UNDP). It measures the
+          overall development of a country using three major dimensions: Health,
+          Education and Standard of Living. This project applies Machine
+          Learning techniques to estimate HDI values from important development
+          indicators.
+        </p>
+      </div>
+    </section>
+
+    <section class="tech-section" id="technology">
+      <div class="container">
+        <h2 data-aos="fade-up">Technology Stack</h2>
+
+        <div class="tech-grid">
+          <div class="tech-card" data-aos="zoom-in" data-aos-delay="100">
+            <i data-lucide="file-code"></i>
+
+            <h3>HTML5</h3>
+          </div>
+
+          <div class="tech-card" data-aos="zoom-in" data-aos-delay="200">
+            <i data-lucide="palette"></i>
+
+            <h3>CSS3</h3>
+          </div>
+
+          <div class="tech-card" data-aos="zoom-in" data-aos-delay="300">
+            <i data-lucide="server"></i>
+
+            <h3>Flask</h3>
+          </div>
+
+          <div class="tech-card" data-aos="zoom-in" data-aos-delay="400">
+            <i data-lucide="brain"></i>
+
+            <h3>Scikit-Learn</h3>
+          </div>
+
+          <div class="tech-card" data-aos="zoom-in" data-aos-delay="500">
+            <i data-lucide="database"></i>
+
+            <h3>Pandas</h3>
+          </div>
+
+          <div class="tech-card" data-aos="zoom-in" data-aos-delay="600">
+            <i data-lucide="code-xml"></i>
+
+            <h3>Python</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <p>© 2026 Human Development Index Prediction System</p>
+
+        <p>Machine Learning Project using Flask & Linear Regression</p>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <script>
+      AOS.init({
+        duration: 900,
+        once: true,
+        easing: "ease-in-out",
+        offset: 100,
+      });
+
+      lucide.createIcons();
+    </script>
+  </body>
+</html>

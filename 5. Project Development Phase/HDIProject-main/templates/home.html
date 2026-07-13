@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Human Development Index</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Human Development Index
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="/predict" class="btn-nav">
+                Predict
+            </a>
+
+        </div>
+
+    </nav>
+
+    <section class="hero">
+
+        <div class="overlay">
+
+            <div class="hero-content">
+
+                <h1>
+                    Human Development Index Prediction System
+                </h1>
+
+                <p>
+
+                    Predict the Human Development Index (HDI) score using
+                    socio-economic indicators such as Life Expectancy,
+                    Expected Years of Schooling, Mean Years of Schooling,
+                    and Gross National Income per capita.
+
+                </p>
+
+                <a href="/predict" class="hero-btn">
+
+                    Start Prediction
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="about">
+
+        <div class="card">
+
+            <h2>About Human Development Index</h2>
+
+            <p>
+
+                Human Development Index (HDI) is a composite statistical
+                measure developed by the United Nations Development Programme
+                (UNDP). It evaluates a country's development using health,
+                education, and income indicators.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Project Objective</h2>
+
+            <p>
+
+                This machine learning application predicts HDI values
+                using trained regression models and provides an estimated
+                development category based on user input.
+
+            </p>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>

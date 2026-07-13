@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Prediction Result</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+
+  <body>
+    <div class="result-container">
+      <div class="result-card" data-aos="zoom-in" data-aos-duration="900">
+        <i data-lucide="badge-check" class="result-icon"> </i>
+
+        <h1>Prediction Completed</h1>
+
+        <p class="result-text">Estimated Human Development Index</p>
+
+        <div class="score">{{ prediction }}</div>
+
+        {% if prediction >= 0.800 %}
+
+        <div class="badge">
+          <i data-lucide="award"></i>
+
+          <span> Very High Human Development </span>
+        </div>
+
+        {% elif prediction >= 0.700 %}
+
+        <div class="badge">
+          <i data-lucide="star"></i>
+
+          <span> High Human Development </span>
+        </div>
+
+        {% elif prediction >= 0.550 %}
+
+        <div class="badge">
+          <i data-lucide="trending-up"></i>
+
+          <span> Medium Human Development </span>
+        </div>
+
+        {% else %}
+
+        <div class="badge">
+          <i data-lucide="triangle-alert"></i>
+
+          <span> Low Human Development </span>
+        </div>
+
+        {% endif %}
+
+        <div class="result-info">
+          <div class="info-card">
+            <h3>Prediction Model</h3>
+
+            <p>Linear Regression</p>
+          </div>
+
+          <div class="info-card">
+            <h3>Dataset</h3>
+
+            <p>UNDP Human Development Index</p>
+          </div>
+
+          <div class="info-card">
+            <h3>Features Used</h3>
+
+            <p>4 Indicators</p>
+          </div>
+
+          <div class="info-card">
+            <h3>Prediction</h3>
+
+            <p>Successful</p>
+          </div>
+        </div>
+
+        <a href="/" class="back-btn"> Predict Again </a>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <script>
+      AOS.init({
+        duration: 900,
+
+        once: true,
+
+        easing: "ease-in-out",
+      });
+
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
