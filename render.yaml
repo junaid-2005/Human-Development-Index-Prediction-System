@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: Human-Development-Index-Prediction-System
+    env: python
+    plan: free
+    rootDir: "5. Project Development Phase/HDIProject-main"
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.9
